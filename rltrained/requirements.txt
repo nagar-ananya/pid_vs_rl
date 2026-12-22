@@ -1,0 +1,19 @@
+# core (simulator + TD3 notebook)
+numpy<2            # gym 0.26 is not compatible with numpy 2
+numba
+scipy              # needed by numba for np.dot
+gym==0.26.2
+torch
+tensorboardX
+tensorboard
+setuptools<81      # tensorboard still imports pkg_resources
+
+# notebooks and plots
+notebook
+ipykernel
+plotly
+pandas
+
+# stable-baselines notebook (shimmy lets SB3 use old-style gym envs)
+stable-baselines3>=2.3
+shimmy>=1.3

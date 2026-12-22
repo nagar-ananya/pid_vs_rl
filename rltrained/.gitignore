@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+log/
+*.dat
+ppo_adcs.zip
+.DS_Store
+
+# keep the finished models and their logs
+!trained_models/**/*.dat
+!trained_models/**/log/
