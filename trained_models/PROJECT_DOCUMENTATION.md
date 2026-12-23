@@ -4,16 +4,26 @@
 
 A spacecraft has to rotate ("slew") from its current orientation to a target orientation and hold it there. Instead of a hand-designed controller, this project trains a neural network by reinforcement learning (RL). The network reads the orientation error and rotation rate, and outputs the torque to apply.
 
+The code is split into three packages:
+
 | File | Purpose |
 |---|---|
-| `envs/ADCS_gym_cont.py` | Simulator with continuous torque on 3 axes |
-| `envs/ADCS_gym_disc.py` | Simulator with 19 fixed torque choices |
-| `train_notebook_td3.ipynb` | Trains, saves, loads and plots a TD3 agent (PyTorch) on the continuous simulator |
-| `stable_baselines_trainer.ipynb` | Trains a PPO agent (Stable-Baselines3) on the discrete simulator |
-| `trained_models/td3_10000ep/` | A trained TD3 model, its training log and charts |
-| `requirements.txt` | Python dependencies |
+| **`common/`** | Code shared by both controllers |
+| `common/envs/ADCS_gym_cont.py` | Simulator with continuous torque on 3 axes |
+| `common/envs/ADCS_gym_disc.py` | Simulator with 19 fixed torque choices |
+| **`pid/`** | The PID controller |
+| `pid/pid_sim.py` | 3D PID: control law, simulation run, gain formulas and grid-search tuning, on the continuous simulator |
+| `pid/pid.ipynb` | Tunes the PID and plots baseline vs optimized gains |
+| `pid/first_draft.ipynb` | Earlier 1D draft (spacecraft + reaction wheel, one axis); kept as a record, not used by the 3D code |
+| `pid/pid_progress_notes.md`, `pid/pid_results.png` | Notes and results plot from the 1D PID stage |
+| **`rl/`** | The reinforcement learning controllers |
+| `rl/td3.py` | TD3 classes: replay buffer, actor, critics |
+| `rl/train_notebook_td3.ipynb` | Trains, saves, loads and plots a TD3 agent (PyTorch) on the continuous simulator |
+| `rl/stable_baselines_trainer.ipynb` | Trains a PPO agent (Stable-Baselines3) on the discrete simulator |
+| `rl/trained_models/td3_10000ep/` | A trained TD3 model, its training log and charts |
+| `requirements.txt`, `pyproject.toml` | Python dependencies; `pyproject.toml` makes `common`, `pid` and `rl` importable |
 
-A trained TD3 model is included: `trained_models/td3_10000ep/20200515_run3_cont.dat`, from a full 10,000-episode run. On 200 random starts (at rest, 30° to 150° away) it ended within 0.25° of the target every time, typically getting within 1° in about 10 seconds of simulated time. No PPO model is included.
+A trained TD3 model is included: `rl/trained_models/td3_10000ep/20200515_run3_cont.dat`, from a full 10,000-episode run. On 200 random starts (at rest, 30° to 150° away) it ended within 0.25° of the target every time, typically getting within 1° in about 10 seconds of simulated time. No PPO model is included.
 
 ## 2. Install
 
@@ -26,6 +36,8 @@ source .venv/bin/activate
 ```
 
 Without uv, use `python3.12 -m venv .venv`, activate it, then `pip install -r requirements.txt`.
+
+The last line of `requirements.txt` (`-e .`) installs this folder's own packages (`common`, `pid`, `rl`) into the environment in editable mode. That is what lets a notebook in `pid/` or `rl/` write `from common.envs.ADCS_gym_cont import AttitudeControlEnv`, and code edits take effect without reinstalling.
 
 A GPU is optional. The TD3 notebook uses CUDA if it is available and the CPU otherwise.
 
@@ -82,16 +94,22 @@ Both use hidden layers of 400 and 300 units.
 
 ## 4. Train a model
 
-Start Jupyter from the repository root, so that `envs` can be imported:
+Open the notebooks in VS Code with the **Python (trained_models)** kernel, or start Jupyter from the repository root:
 
 ```bash
 source .venv/bin/activate
 jupyter notebook
 ```
 
+Each notebook runs from its own folder, so file paths inside it (models, logs) are relative to `pid/` or `rl/`.
+
+### PID
+
+Open `pid/pid.ipynb` and run all cells. The grid search takes about 3.5 minutes, then it prints the best gains and plots baseline vs optimized.
+
 ### TD3 (the main research notebook)
 
-1. Open `train_notebook_td3.ipynb`.
+1. Open `rl/train_notebook_td3.ipynb`.
 2. For a quick trial, change `max_episodes` in the hyperparameter cell from 10000 to 20.
 3. Run the cells from the top through the two `torch.save` cells.
 
@@ -104,7 +122,7 @@ Things to know:
 
 ### PPO
 
-1. Open `stable_baselines_trainer.ipynb` and run all cells. `max_episodes` works the same way here.
+1. Open `rl/stable_baselines_trainer.ipynb` and run all cells. `max_episodes` works the same way here.
 2. The notebook does not save the model. To keep it, run this in the empty last cell:
 
 ```python
@@ -114,7 +132,7 @@ model.save("ppo_adcs")   # writes ppo_adcs.zip
 ### Watch progress
 
 ```bash
-tensorboard --logdir log
+tensorboard --logdir rl/log
 ```
 
 ## 5. Output
@@ -139,7 +157,7 @@ The outputs stored in the TD3 notebook are from the author's original 10,000-epi
 
 ### TD3, in the notebook
 
-Run the cells from the top through the one that creates `policy = TD3(...)`. Skip the training loop and the save cells. In the `load_state_dict` cell, set the path to your model (for the included one, `trained_models/td3_10000ep/20200515_run3_cont.dat`), then run from there to the end. This runs one episode and draws the plots.
+Run the cells from the top through the one that creates `policy = TD3(...)`. Skip the training loop and the save cells. The `load_state_dict` cell already points to the included model (`trained_models/td3_10000ep/20200515_run3_cont.dat`, relative to `rl/`); to use another model, change that path. Then run from there to the end. This runs one episode and draws the plots.
 
 ### TD3, as a script
 
@@ -149,7 +167,7 @@ Save this as `run_td3.py` in the repository root and run `python run_td3.py`:
 import numpy as np
 import torch
 import torch.nn as nn
-from envs.ADCS_gym_cont import AttitudeControlEnv
+from common.envs.ADCS_gym_cont import AttitudeControlEnv
 
 
 class Actor(nn.Module):  # same layers as in the training notebook
@@ -164,7 +182,7 @@ class Actor(nn.Module):  # same layers as in the training notebook
 
 
 actor = Actor()
-actor.load_state_dict(torch.load("trained_models/td3_10000ep/20200515_run3_cont.dat", map_location="cpu"))
+actor.load_state_dict(torch.load("rl/trained_models/td3_10000ep/20200515_run3_cont.dat", map_location="cpu"))
 
 env = AttitudeControlEnv(torque_scale=0.5, steps=500)
 obs, done, total, angles = env.reset(), False, 0.0, []
@@ -185,7 +203,7 @@ To start from a chosen orientation error, pass a unit quaternion `[q1, q2, q3, q
 
 ```python
 from stable_baselines3 import PPO
-from envs.ADCS_gym_disc import AttitudeControlEnv
+from common.envs.ADCS_gym_disc import AttitudeControlEnv
 
 model = PPO.load("ppo_adcs")
 env = AttitudeControlEnv(torque_scale=0.5, steps=500)
@@ -199,11 +217,12 @@ print("reward", total)
 
 ## 7. Changes made to run it on current software
 
-The simulators in `envs/` are unchanged.
+The simulators in `common/envs/` are unchanged.
 
 | Change | Reason |
 |---|---|
-| Added `requirements.txt` and `.gitignore` | No dependency list existed; keeps the virtual environment and stray logs and models out of git, except in `trained_models/` |
+| Added `requirements.txt` and `.gitignore` | No dependency list existed; keeps the virtual environment and stray logs and models out of git, except in `rl/trained_models/` |
+| Code split into `common/`, `pid/` and `rl/` packages, with `pyproject.toml` | Separates shared, PID and RL code. The TD3 classes moved unchanged from the notebook into `rl/td3.py` |
 | TD3: the device message no longer requires CUDA | It crashed on machines without an NVIDIA GPU |
 | TD3: `StepLR` step sizes wrapped in `int(...)` | Current PyTorch rejects floats. The values are the same |
 | TD3: the load cell reads `20200515_run3_cont.dat` | It pointed to a file that is not in the repository |

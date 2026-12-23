@@ -14,10 +14,11 @@ I need better titles lol
 This repo has everything I used in studying reinforcement learning for spacecraft attitude control. This repo has a custom OpenAI-gym style simulator ready-to-go for your favorite RL implementation. I included the TD3 implementation I used, along with a quick stable-baselines training notebook to get anyone going.
 
 Files included:
-- envs/ADCS_gym_cont (continuous control gym env)
-- envs/ADCS_gym_disc (discrete control gym env)
-- stable_baselines_trainer.ipynb (training notebook to use with either gym env)
-- train_notebook_td3.ipynb (TD3 training notebook I used. only for continuous control)
+- common/envs/ADCS_gym_cont (continuous control gym env)
+- common/envs/ADCS_gym_disc (discrete control gym env)
+- rl/stable_baselines_trainer.ipynb (training notebook to use with either gym env)
+- rl/train_notebook_td3.ipynb (TD3 training notebook I used. only for continuous control)
+- pid/ (3D PID controller on the same continuous env)
 
 Feel free to edit the reward functions and all that inside the gym envs themselves to whatever, rotational inertia matrices, etc. 
 

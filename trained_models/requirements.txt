@@ -13,7 +13,11 @@ notebook
 ipykernel
 plotly
 pandas
+matplotlib         # pid.ipynb plots
 
 # stable-baselines notebook (shimmy lets SB3 use old-style gym envs)
 stable-baselines3>=2.3
 shimmy>=1.3
+
+# this project's own packages (common, pid, rl), so notebooks in any folder can import them
+-e .

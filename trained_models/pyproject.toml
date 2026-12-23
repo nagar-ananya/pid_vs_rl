@@ -1,0 +1,14 @@
+# Makes this folder's code importable as packages (common, pid, rl) from any notebook,
+# wherever it lives. Installed into .venv by the "-e ." line in requirements.txt.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pid-vs-rl"
+version = "0.1.0"
+description = "PID vs reinforcement learning attitude control for the LM 50 spacecraft"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+include = ["common*", "pid*", "rl*"]

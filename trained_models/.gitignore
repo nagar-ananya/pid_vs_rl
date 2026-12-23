@@ -5,7 +5,9 @@ log/
 *.dat
 ppo_adcs.zip
 .DS_Store
+*.egg-info/
+build/
 
 # keep the finished models and their logs
-!trained_models/**/*.dat
-!trained_models/**/log/
+!rl/trained_models/**/*.dat
+!rl/trained_models/**/log/
