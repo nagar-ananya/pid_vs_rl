@@ -2,4 +2,17 @@
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
-.ipynb_checkpoints/
+.venv/
+log/
+*.dat
+ppo_adcs.zip
+*.egg-info/
+build/
+
+# keep the finished models and their logs
+!rl/trained_models/**/*.dat
+!rl/trained_models/**/log/
+
+docs/
+results/
+scripts/

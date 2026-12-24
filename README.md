@@ -19,6 +19,7 @@ Files included:
 - rl/stable_baselines_trainer.ipynb (training notebook to use with either gym env)
 - rl/train_notebook_td3.ipynb (TD3 training notebook I used. only for continuous control)
 - pid/ (3D PID controller on the same continuous env)
+- scripts/ (run scripts that tune the PID and compare it with TD3; each run saves its output in results/<time stamp>_<script name>/)
 
 Feel free to edit the reward functions and all that inside the gym envs themselves to whatever, rotational inertia matrices, etc. 
 

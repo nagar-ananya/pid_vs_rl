@@ -19,10 +19,27 @@ theta0_angle = np.deg2rad(90)
 theta0_axis = np.array([1, 1, 1]) / np.sqrt(3) # --- rotate about a diagonal axis so all 3 axes have to work; otherwise the unused axes' gains never get tuned
 theta0 = np.append(theta0_axis * np.sin(theta0_angle/2), np.cos(theta0_angle/2)) # --- axis-angle -> quaternion [q1, q2, q3, q4]
 
+# --- the other 4 tuning slews; same as the 90 deg one above, so the tuning sees the whole 30-150 deg range the rl was trained on
+theta30_angle = np.deg2rad(30)
+theta30_axis = np.array([1, 1, 1]) / np.sqrt(3) # --- same diagonal axis as 90 deg
+theta30 = np.append(theta30_axis * np.sin(theta30_angle/2), np.cos(theta30_angle/2))
+
+theta60_angle = np.deg2rad(60)
+theta60_axis = np.array([1, 1, 1]) / np.sqrt(3) # --- same diagonal axis as 90 deg
+theta60 = np.append(theta60_axis * np.sin(theta60_angle/2), np.cos(theta60_angle/2))
+
+theta120_angle = np.deg2rad(120)
+theta120_axis = np.array([0, 0, 1]) # --- about z; x and z have the most inertia, so big slews about them are the hardest
+theta120 = np.append(theta120_axis * np.sin(theta120_angle/2), np.cos(theta120_angle/2))
+
+theta150_angle = np.deg2rad(150)
+theta150_axis = np.array([1, 0, 0]) # --- about x; the hardest case (the 1-slew gains ended 0.41 deg off here)
+theta150 = np.append(theta150_axis * np.sin(theta150_angle/2), np.cos(theta150_angle/2))
+
 dt = duty * env.h # --- 21 * 1/240 = 0.0875 s; the controller only gets to act once per env step
 t = np.arange(0, env.max_episode_steps) * dt # --- 500 steps = 43.75 s
 
-settling_time_limit = 20.0 # --- NEED to pick new limits for the LM 50; 5 s isn't physically possible for this bigger spacecraft
+settling_time_limit = 30.0 # --- NEED to pick new limits for the LM 50; 5 s isn't physically possible for this bigger spacecraft; 30 s leaves room for the big slews (a straight 150 deg slew about x takes at least ~13.9 s at full torque; the tuned gains settle all 5 slews within ~16.6 s)
 overshoot_limit = 2.0
 w1, w2, w3 = 1, 1, 1
 
@@ -31,8 +48,20 @@ w1, w2, w3 = 1, 1, 1
 
 # --- the simulation
 
-def run_sim(k1, k2, ki):
-    obs = env.reset(theta0) # --- same starting error every run (like theta0 in 1d)
+def run_sim(k1, k2, ki, slew = 90):
+    # --- pick the starting orientation for this trial (90 is the default, so the notebook works the same)
+    if slew == 30:
+        start, start_axis = theta30, theta30_axis
+    elif slew == 60:
+        start, start_axis = theta60, theta60_axis
+    elif slew == 120:
+        start, start_axis = theta120, theta120_axis
+    elif slew == 150:
+        start, start_axis = theta150, theta150_axis
+    else:
+        start, start_axis = theta0, theta0_axis # --- 90 deg, same as before
+
+    obs = env.reset(start) # --- same starting error every run (like theta0 in 1d)
     z = np.zeros(3)
     done = False
     err_list, theta_list, omega_list, torque_list, z_list = [], [], [], [], []
@@ -69,7 +98,7 @@ def run_sim(k1, k2, ki):
     z_arr = np.array(z_list)
 
     # --- settling time (same as 1d, but on the total pointing error)
-    tolerance = 0.02 * theta0_angle
+    tolerance = np.deg2rad(0.25)
     outside = np.flatnonzero(err_arr > tolerance) # ---  creates an array every time the error is beyond tolerance
 
     if spun_out or outside[-1] == len(err_arr) - 1: # --- if it spun out or the last step is outside the tolerance, then it never settled
@@ -80,7 +109,7 @@ def run_sim(k1, k2, ki):
     # --- overshoot
     # --- the total error is never negative, so measure along the starting rotation axis instead:
     # it starts positive, and going negative = going past the target (same idea as theta going below 0 in 1d)
-    theta_along = theta_arr @ theta0_axis
+    theta_along = theta_arr @ start_axis
     os = max(0.0, -np.rad2deg(theta_along.min()))
     # root mean square torque to find the average torque applied to the system
     rms_torque = np.sqrt(np.mean(torque_arr**2))
@@ -115,11 +144,17 @@ def valid_gain_finder ():
 
     # --- using geometric spacing to search for gains over a wide range b/c we have predictions from eq 15-18,
     # but we want to explore a wide range of gains to find the best one
-    # --- k1_0 is a 3-vector, so geomspace gives 8 rows of 3; each row scales all 3 axes by the same factor -> still only 3 knobs like 1d
-    for k1 in np.geomspace(k1_0/10, k1_0*10, 8): # --- trying to minimize run time but also tune it right
-        for k2 in np.geomspace(k2_0/10, k2_0*10, 8):
-            for ki in np.geomspace(ki_0/10, ki_0*10, 8):
-                _, _, _, _, _, ts, os, cost = run_sim(k1, k2, ki)
+    # --- k1_0 is a 3-vector, so geomspace gives 10 rows of 3; each row scales all 3 axes by the same factor -> still only 3 knobs like 1d
+    for k1 in np.geomspace(k1_0/10, k1_0*10, 10): # --- trying to minimize run time but also tune it right
+        for k2 in np.geomspace(k2_0/10, k2_0*10, 10):
+            for ki in np.geomspace(ki_0/10000, ki_0*10, 10):
+                # --- same gains on all 5 slews; average the cost, keep the worst settling time and overshoot
+                ts, os, cost = 0, 0, 0
+                for slew in [30, 60, 90, 120, 150]:
+                    _, _, _, _, _, ts_s, os_s, cost_s = run_sim(k1, k2, ki, slew)
+                    ts = max(ts, ts_s)
+                    os = max(os, os_s)
+                    cost = cost + cost_s/5
                 # --- we don't care about the error, theta, omega, torque histories yet
                 if cost < best_cost:
                     best_cost = cost
@@ -133,12 +168,38 @@ def valid_gain_finder ():
     for k1 in np.linspace(k1_c*0.6, k1_c*1.8, 8):
         for k2 in np.linspace(k2_c*0.6, k2_c*1.8, 8):
             for ki in np.linspace(ki_c*0.6, ki_c*1.8, 8):
-                _, _, _, _, _, ts, os, cost = run_sim(k1, k2, ki)
+                # --- same gains on all 5 slews; average the cost, keep the worst settling time and overshoot
+                ts, os, cost = 0, 0, 0
+                for slew in [30, 60, 90, 120, 150]:
+                    _, _, _, _, _, ts_s, os_s, cost_s = run_sim(k1, k2, ki, slew)
+                    ts = max(ts, ts_s)
+                    os = max(os, os_s)
+                    cost = cost + cost_s/5
                 if cost < best_cost:
                     # --- NEED to make sure requirements are met cuz this is the final tuning
                     if ts <= settling_time_limit and os <= overshoot_limit:
                         best_cost = cost
-                        best_gain = (k1, k2, ki)                        
+                        best_gain = (k1, k2, ki)
                         # print(f"New best gain: {best_gain} with cost: {best_cost:.4f}, ts: {ts:.4f}, os: {os:.4f}")
+
+    # --- zoom in one more time around the fine winner
+    k1_f, k2_f, ki_f = best_gain
+    best_cost = np.inf # --- if nothing works out, keep the fine winner
+
+    for k1 in np.linspace(k1_f*0.8, k1_f*1.2, 8):
+        for k2 in np.linspace(k2_f*0.8, k2_f*1.2, 8):
+            for ki in np.linspace(ki_f*0.8, ki_f*1.2, 8):
+                # --- same gains on all 5 slews; average the cost, keep the worst settling time and overshoot
+                ts, os, cost = 0, 0, 0
+                for slew in [30, 60, 90, 120, 150]:
+                    _, _, _, _, _, ts_s, os_s, cost_s = run_sim(k1, k2, ki, slew)
+                    ts = max(ts, ts_s)
+                    os = max(os, os_s)
+                    cost = cost + cost_s/5
+                if cost < best_cost:
+                    # --- requirements still have to be met on every slew
+                    if ts <= settling_time_limit and os <= overshoot_limit:
+                        best_cost = cost
+                        best_gain = (k1, k2, ki)
 
     return best_gain
