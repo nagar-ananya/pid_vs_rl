@@ -83,7 +83,7 @@ class AttitudeControlEnv(gym.Env):
         s = np.dot(-omega_in, quat[:3])
         v = np.multiply(quat[-1], omega_in) + np.cross(omega_in, quat[:3])
         
-        qdot = np.append(v, s)
+        qdot = 0.5 * np.append(v, s)
         
         return qdot
 
@@ -172,6 +172,7 @@ class AttitudeControlEnv(gym.Env):
         for _ in range(self.frameskip_num):
             self.omega, self.q_error = self._RK4_omega_quat(self._getOmegaDot, self._getQDot, self.h, self.omega, self.q_error, torque, self.I)
 
+        self.q_error_dot = self._getQDot(self.omega, self.q_error) # --- fill the error-quaternion rate (eq. 9), so the observation matches Elkins et al.'s state {q_e, q_e_dot, omega} (eq. 11); before this it stayed at 0 from reset()
 
         self.state = (self.q_error[3], self.q_error[0], self.q_error[1], self.q_error[2], self.q_error_dot[3], self.q_error_dot[0], self.q_error_dot[1], self.q_error_dot[2], self.omega[0], self.omega[1], self.omega[2])
         

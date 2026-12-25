@@ -13,6 +13,7 @@ build/
 !rl/trained_models/**/*.dat
 !rl/trained_models/**/log/
 
-docs/
-results/
-scripts/
+/docs/
+!inertia_breakage/results/**/*.dat
+!inertia_breakage/results/**/log/
+!inertia_breakage/models/*.dat

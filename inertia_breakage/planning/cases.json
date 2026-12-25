@@ -1,0 +1,384 @@
+{
+  "model": {
+    "shape_source": "Elkins et al. (IAC 2020), Fig. 3, and Elkins' Blender render (detumble_gif.gif): a box bus with two flat solar wings along +y and -y. Proportions estimated by eye; no dimensions are published.",
+    "inertia_source": "the simulator's diagonal inertia [0.872, 0.115, 0.797] kg m^2 (Elkins et al.'s LM50 model); the model's sizes and masses are solved to match it exactly",
+    "assumptions": [
+      "uniform solid bus",
+      "uniform flat wings",
+      "rigid before and after the damage",
+      "bus (computer, wheels, sensors, battery) never damaged",
+      "damage happens before the slew starts unless decided otherwise",
+      "no push from the impact itself"
+    ],
+    "bus_m": {
+      "x": 0.2,
+      "y": 0.2,
+      "z": 0.4209199186720678
+    },
+    "wing_m": {
+      "length_y": 1.2000000000000002,
+      "height_z": 0.25255195120324064,
+      "thickness_x": 0.02,
+      "panels": 3
+    },
+    "mass_kg": {
+      "bus": 5.987589485764253,
+      "each_wing": 0.6205257117875292,
+      "total": 7.228640909339311,
+      "note": "model masses only; the simulator never uses mass, only inertia. A uniform-density model is lighter than the real LM 50 (20-60 kg)"
+    },
+    "axes": "x: out of the wing faces (thin direction); y: along the wings; z: up the bus (wing height)"
+  },
+  "simulator_inertia": [
+    0.872,
+    0.115,
+    0.797
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "key": "tip_corner_clipped",
+      "name": "Wing-tip corner clipped",
+      "what_happens": "A glancing hit shears the top outer corner off one wing (a triangle along the last quarter of the top edge and down half the tip).",
+      "damage_shape": {
+        "kind": "triangle",
+        "wing": "+y",
+        "along_top_edge": 0.25,
+        "down_tip": 0.5,
+        "units": "fractions of wing length / height"
+      },
+      "mass_lost_pct": 0.5358152511296899,
+      "array_kept_pct": 96.87908496732027,
+      "com_shift_mm": [
+        0.0,
+        -6.4646318958424365,
+        -0.4536052996285839
+      ],
+      "inertia_tensor": [
+        [
+          0.8154184943206216,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.114688453739613,
+          0.0038944941488669544
+        ],
+        [
+          0.0,
+          0.0038944941488669544,
+          0.7407274584369792
+        ]
+      ],
+      "diagonal": [
+        0.8154184943206216,
+        0.114688453739613,
+        0.7407274584369792
+      ],
+      "fraction_remaining": [
+        0.9351129522025478,
+        0.9972909020835913,
+        0.9293945526185434
+      ],
+      "principal_moments": [
+        0.11466422761686867,
+        0.7407516845597235,
+        0.8154184943206216
+      ],
+      "principal_axis_tilt_deg": 0.3564100061612801,
+      "largest_off_diagonal": 0.0038944941488669544,
+      "largest_off_diagonal_pct_of_Iyy": 3.395715978270103
+    },
+    {
+      "id": 2,
+      "key": "hole_punched",
+      "name": "Rectangular hole punched through a wing",
+      "what_happens": "Debris punches straight through one wing, knocking out a rectangle in the middle of its height, between 50% and 70% of the way out.",
+      "damage_shape": {
+        "kind": "rectangle",
+        "wing": "+y",
+        "from_root": [
+          0.5,
+          0.7
+        ],
+        "height": [
+          -0.25,
+          0.25
+        ],
+        "units": "fractions of wing length / height"
+      },
+      "mass_lost_pct": 0.8415946352822279,
+      "array_kept_pct": 95.09803921568627,
+      "com_shift_mm": [
+        0.0,
+        -6.959648033801334,
+        7.557934892807849e-17
+      ],
+      "inertia_tensor": [
+        [
+          0.8303770750514959,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.11492027241258351,
+          -4.0695798897322617e-19
+        ],
+        [
+          0.0,
+          -3.6968853929403695e-19,
+          0.755452746915306
+        ]
+      ],
+      "diagonal": [
+        0.8303770750514959,
+        0.11492027241258351,
+        0.755452746915306
+      ],
+      "fraction_remaining": [
+        0.9522672879030917,
+        0.9993067166311609,
+        0.9478704478234704
+      ],
+      "principal_moments": [
+        0.11492027241258351,
+        0.755452746915306,
+        0.8303770750514959
+      ],
+      "principal_axis_tilt_deg": 0.0,
+      "largest_off_diagonal": 4.0695798897322617e-19,
+      "largest_off_diagonal_pct_of_Iyy": 3.5412201905698335e-16
+    },
+    {
+      "id": 3,
+      "key": "outer_panel_lost",
+      "name": "Outer panel lost",
+      "what_happens": "A hit on the outermost of the wing's 3 panels breaks its hinge; the whole panel (the outer third of the wing, a full-height rectangle) floats away.",
+      "damage_shape": {
+        "kind": "rectangle",
+        "wing": "+y",
+        "from_root": [
+          0.6666666666666666,
+          1.0
+        ],
+        "height": [
+          -0.5,
+          0.5
+        ],
+        "units": "fractions of wing length / height"
+      },
+      "mass_lost_pct": 2.8614217599596037,
+      "array_kept_pct": 83.33333333333334,
+      "com_shift_mm": [
+        0.0,
+        -32.40282072255124,
+        5.126025335055977e-16
+      ],
+      "inertia_tensor": [
+        [
+          0.6104915093437061,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.11389369766428903,
+          -2.312139851671285e-18
+        ],
+        [
+          0.0,
+          -2.244377215890941e-18,
+          0.5365840222191552
+        ]
+      ],
+      "diagonal": [
+        0.6104915093437061,
+        0.11389369766428903,
+        0.5365840222191552
+      ],
+      "fraction_remaining": [
+        0.7001049419079198,
+        0.9903799796894698,
+        0.6732547330227795
+      ],
+      "principal_moments": [
+        0.11389369766428903,
+        0.5365840222191552,
+        0.6104915093437061
+      ],
+      "principal_axis_tilt_deg": 0.0,
+      "largest_off_diagonal": 2.312139851671285e-18,
+      "largest_off_diagonal_pct_of_Iyy": 2.0300858599625995e-15
+    },
+    {
+      "id": 4,
+      "key": "half_wing_lost",
+      "name": "Half a wing lost",
+      "what_happens": "One wing snaps at mid-span; its outer half is gone.",
+      "damage_shape": {
+        "kind": "rectangle",
+        "wing": "+y",
+        "from_root": [
+          0.5,
+          1.0
+        ],
+        "height": [
+          -0.5,
+          0.5
+        ],
+        "units": "fractions of wing length / height"
+      },
+      "mass_lost_pct": 4.292132639939394,
+      "array_kept_pct": 75.0,
+      "com_shift_mm": [
+        0.0,
+        -44.84618410513801,
+        7.806013215787363e-16
+      ],
+      "inertia_tensor": [
+        [
+          0.5368660418646545,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.11334054649643355,
+          -3.2373000968386724e-18
+        ],
+        [
+          0.0,
+          -3.0340121894976403e-18,
+          0.46350481117782805
+        ]
+      ],
+      "diagonal": [
+        0.5368660418646545,
+        0.11334054649643355,
+        0.46350481117782805
+      ],
+      "fraction_remaining": [
+        0.6156720663585488,
+        0.9855699695342047,
+        0.5815618709884919
+      ],
+      "principal_moments": [
+        0.11334054649643355,
+        0.46350481117782805,
+        0.5368660418646545
+      ],
+      "principal_axis_tilt_deg": 0.0,
+      "largest_off_diagonal": 3.2373000968386724e-18,
+      "largest_off_diagonal_pct_of_Iyy": 2.8562594736920024e-15
+    },
+    {
+      "id": 5,
+      "key": "both_tips_clipped",
+      "name": "Both wing tips clipped",
+      "what_happens": "Fragments from one debris cloud shear the top outer corner off both wings (the same triangle as case 1, on each wing).",
+      "damage_shape": {
+        "kind": "triangle",
+        "wing": "both",
+        "along_top_edge": 0.25,
+        "down_tip": 0.5,
+        "units": "fractions of wing length / height"
+      },
+      "mass_lost_pct": 1.0716305022593797,
+      "array_kept_pct": 93.75816993464052,
+      "com_shift_mm": [
+        0.0,
+        0.0,
+        -0.9121242279517112
+      ],
+      "inertia_tensor": [
+        [
+          0.7594349514792217,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.11437391666964791,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.6850558705215148
+        ]
+      ],
+      "diagonal": [
+        0.7594349514792217,
+        0.11437391666964791,
+        0.6850558705215148
+      ],
+      "fraction_remaining": [
+        0.870911641604612,
+        0.9945557971273731,
+        0.8595431248701566
+      ],
+      "principal_moments": [
+        0.11437391666964791,
+        0.6850558705215148,
+        0.7594349514792217
+      ],
+      "principal_axis_tilt_deg": 0.0,
+      "largest_off_diagonal": 0.0,
+      "largest_off_diagonal_pct_of_Iyy": 0.0
+    },
+    {
+      "id": 6,
+      "key": "whole_wing_lost",
+      "name": "Whole wing lost",
+      "what_happens": "A large hit tears one whole wing off at its root; half of the solar array is gone.",
+      "damage_shape": {
+        "kind": "whole wing",
+        "wing": "+y"
+      },
+      "mass_lost_pct": 8.584265279878789,
+      "array_kept_pct": 50.0,
+      "com_shift_mm": [
+        0.0,
+        -65.73250999198629,
+        1.6349297801263177e-15
+      ],
+      "inertia_tensor": [
+        [
+          0.4616289942076165,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.11168109299286716,
+          -4.7352617412272916e-18
+        ],
+        [
+          0.0,
+          -4.528585702097242e-18,
+          0.38990653283396354
+        ]
+      ],
+      "diagonal": [
+        0.4616289942076165,
+        0.11168109299286716,
+        0.38990653283396354
+      ],
+      "fraction_remaining": [
+        0.5293910484032299,
+        0.97113993906841,
+        0.4892177325394774
+      ],
+      "principal_moments": [
+        0.11168109299286716,
+        0.38990653283396354,
+        0.4616289942076165
+      ],
+      "principal_axis_tilt_deg": 0.0,
+      "largest_off_diagonal": 4.7352617412272916e-18,
+      "largest_off_diagonal_pct_of_Iyy": 4.239985134753045e-15
+    }
+  ]
+}

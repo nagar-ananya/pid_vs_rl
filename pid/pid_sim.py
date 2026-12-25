@@ -39,7 +39,7 @@ theta150 = np.append(theta150_axis * np.sin(theta150_angle/2), np.cos(theta150_a
 dt = duty * env.h # --- 21 * 1/240 = 0.0875 s; the controller only gets to act once per env step
 t = np.arange(0, env.max_episode_steps) * dt # --- 500 steps = 43.75 s
 
-settling_time_limit = 30.0 # --- NEED to pick new limits for the LM 50; 5 s isn't physically possible for this bigger spacecraft; 30 s leaves room for the big slews (a straight 150 deg slew about x takes at least ~13.9 s at full torque; the tuned gains settle all 5 slews within ~16.6 s)
+settling_time_limit = 30.0 # --- NEED to pick new limits for the LM 50; 5 s isn't physically possible for this bigger spacecraft; 30 s leaves room for the big slews (a straight 150 deg slew about x takes at least ~19.6 s at full torque, now that the simulator has eq. 9's 1/2; it was ~13.9 s before that fix, when the pre-fix gains settled all 5 slews within ~16.6 s)
 overshoot_limit = 2.0
 w1, w2, w3 = 1, 1, 1
 
