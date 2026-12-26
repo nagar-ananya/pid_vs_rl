@@ -1,0 +1,39 @@
+tuning satellites: 5, Ixx kept [100.0, 88.0, 76.0, 64.0, 53.0]%
+coarse: winner index (4, 4, 1) of 0-9 | factors vs baseline k1 0.7743, k2 0.7743, ki 0.000359 | worst ts 31.76 s, worst os 10.291, cost 21.814 | sets meeting requirements: 0/1000 | 735 s
+fine: NO set met the requirements on every slew -> keeps the previous winner | 1135 s
+finest: winner index (0, 2, 5) of 0-7 | factors vs baseline k1 0.6194, k2 0.7079, ki 0.000390 | worst ts 29.92 s, worst os 0.710, cost 23.277 | sets meeting requirements: 7/512 | 2760 s
+
+FINAL gains: k1=[0.11561888 0.0152479  0.1056746 ] k2=[0.57613477 0.07598108 0.52658189] ki=[8.22958105e-06 1.08532319e-06 7.52176158e-06]
+  satellite 0 (Ixx kept 100.0%), slew 30: final 0.011 deg, ts 15.22 s, os 0.0315 deg, cost 15.329
+  satellite 0 (Ixx kept 100.0%), slew 60: final 0.023 deg, ts 18.11 s, os 0.0666 deg, cost 18.295
+  satellite 0 (Ixx kept 100.0%), slew 90: final 0.037 deg, ts 20.82 s, os 0.1004 deg, cost 21.074
+  satellite 0 (Ixx kept 100.0%), slew 120: final 0.067 deg, ts 22.05 s, os 0.1147 deg, cost 22.319
+  satellite 0 (Ixx kept 100.0%), slew 150: final 0.086 deg, ts 29.92 s, os 0.7097 deg, cost 30.815
+  satellite 1 (Ixx kept 88.0%), slew 30: final 0.011 deg, ts 16.45 s, os 0.0107 deg, cost 16.529
+  satellite 1 (Ixx kept 88.0%), slew 60: final 0.023 deg, ts 19.51 s, os 0.0227 deg, cost 19.644
+  satellite 1 (Ixx kept 88.0%), slew 90: final 0.036 deg, ts 21.70 s, os 0.0360 deg, cost 21.874
+  satellite 1 (Ixx kept 88.0%), slew 120: final 0.064 deg, ts 24.41 s, os 0.0640 deg, cost 24.620
+  satellite 1 (Ixx kept 88.0%), slew 150: final 0.085 deg, ts 25.46 s, os 0.0845 deg, cost 25.715
+  satellite 2 (Ixx kept 76.0%), slew 30: final 0.011 deg, ts 17.76 s, os 0.0105 deg, cost 17.836
+  satellite 2 (Ixx kept 76.0%), slew 60: final 0.022 deg, ts 20.91 s, os 0.0223 deg, cost 21.035
+  satellite 2 (Ixx kept 76.0%), slew 90: final 0.035 deg, ts 23.01 s, os 0.0349 deg, cost 23.175
+  satellite 2 (Ixx kept 76.0%), slew 120: final 0.060 deg, ts 26.16 s, os 0.0596 deg, cost 26.354
+  satellite 2 (Ixx kept 76.0%), slew 150: final 0.079 deg, ts 27.82 s, os 0.0787 deg, cost 28.059
+  satellite 3 (Ixx kept 64.0%), slew 30: final 0.010 deg, ts 18.90 s, os 0.0103 deg, cost 18.968
+  satellite 3 (Ixx kept 64.0%), slew 60: final 0.022 deg, ts 22.14 s, os 0.0215 deg, cost 22.251
+  satellite 3 (Ixx kept 64.0%), slew 90: final 0.034 deg, ts 24.24 s, os 0.0334 deg, cost 24.387
+  satellite 3 (Ixx kept 64.0%), slew 120: final 0.054 deg, ts 27.47 s, os 0.0540 deg, cost 27.648
+  satellite 3 (Ixx kept 64.0%), slew 150: final 0.071 deg, ts 28.96 s, os 0.0712 deg, cost 29.175
+  satellite 4 (Ixx kept 53.0%), slew 30: final 0.010 deg, ts 19.77 s, os 0.0100 deg, cost 19.838
+  satellite 4 (Ixx kept 53.0%), slew 60: final 0.021 deg, ts 23.10 s, os 0.0206 deg, cost 23.203
+  satellite 4 (Ixx kept 53.0%), slew 90: final 0.032 deg, ts 25.20 s, os 0.0317 deg, cost 25.336
+  satellite 4 (Ixx kept 53.0%), slew 120: final 0.048 deg, ts 28.35 s, os 0.0484 deg, cost 28.504
+  satellite 4 (Ixx kept 53.0%), slew 150: final 0.064 deg, ts 29.75 s, os 0.0637 deg, cost 29.942
+  poles x: [-3.3032e-01 -3.3032e-01 -7.0000e-05]
+  poles y: [-3.3032e-01 -3.3032e-01 -7.0000e-05]
+  poles z: [-3.3032e-01 -3.3032e-01 -7.0000e-05]
+
+On the 50 validation satellites x 5 slews (never used in tuning):
+  robust gains: average cost 22.134, worst ts 29.92 s, worst os 0.710 deg
+  Phase 0 gains (2026-12-25_125344_tune_pid_gains_5slew): average cost 22.941, worst ts 31.94 s, worst os 0.151 deg
+saved /Users/ananya/polygence/simulation/inertia_breakage/results/2026-12-25_131308_tune_pid_gains_robust

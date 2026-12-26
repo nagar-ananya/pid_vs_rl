@@ -1,0 +1,14 @@
+coarse: winner index (4, 4, 0) of 0-9 | factors vs baseline k1 0.7743, k2 0.7743, ki 0.000100 | worst ts 31.41 s, worst os 10.231, cost 23.339 | sets meeting requirements: 0/1000 | 221 s
+fine: winner index (0, 1, 2) of 0-7 | factors vs baseline k1 0.4646, k2 0.5973, ki 0.000094 | worst ts 24.67 s, worst os 0.200, cost 21.978 | sets meeting requirements: 56/512 | 299 s
+finest: winner index (6, 5, 3) of 0-7 | factors vs baseline k1 0.5309, k2 0.6485, ki 0.000092 | worst ts 23.97 s, worst os 0.151, cost 21.033 | sets meeting requirements: 104/512 | 371 s
+
+FINAL gains: k1=[0.0991019  0.01306963 0.09057823] k2=[0.5277806  0.06960409 0.48238663] ki=[1.93180545e-06 2.54767921e-07 1.76565246e-06]
+  slew 30: final 0.003 deg, ts 15.92 s, os 0.0377 deg, cost 16.030
+  slew 60: final 0.007 deg, ts 19.25 s, os 0.0793 deg, cost 19.439
+  slew 90: final 0.010 deg, ts 22.22 s, os 0.1168 deg, cost 22.483
+  slew 120: final 0.019 deg, ts 22.66 s, os 0.1019 deg, cost 22.912
+  slew 150: final 0.026 deg, ts 23.97 s, os 0.1509 deg, cost 24.299
+  poles x: [-3.0262e-01 -3.0262e-01 -2.0000e-05]
+  poles y: [-3.0262e-01 -3.0262e-01 -2.0000e-05]
+  poles z: [-3.0262e-01 -3.0262e-01 -2.0000e-05]
+saved /Users/ananya/polygence/simulation/results/2026-12-25_125344_tune_pid_gains_5slew
