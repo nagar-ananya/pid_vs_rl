@@ -6,7 +6,7 @@ What it does
   starts (all from rest): 900 slews per controller, 1,800 runs in all.
 - PID: through pid_sim.run_sim (its 90 deg start is a module global, swapped for each trial;
   pid_sim.py itself is not edited), with the newest tuned gains from results/.
-- TD3: the trained actor (final model) in the same simulator, recording the same quantities at
+- TD3: the trained actor (the best model on the validation slews) in the same simulator, recording the same quantities at
   the same moments as run_sim.
 - Both are scored by one metric function (checked against run_sim's own settling time and
   overshoot): final error, settling time to 0.25 deg, overshoot along the starting axis,
@@ -34,7 +34,7 @@ from rl.td3 import TD3, device
 
 # --- where things are
 ROOT = Path(__file__).resolve().parents[1] # --- the simulation/ folder (this file is in simulation/scripts/)
-MODEL = ROOT / "rl/trained_models/td3_10000ep_fixed/20200515_run3_cont.dat" # --- the trained TD3 actor (final model), retrained after the simulator fixes
+MODEL = ROOT / "rl/trained_models/td3_10000ep_spinfix_buf5e5/best_actor.dat" # --- the trained TD3 actor: the best model on the validation slews (decided 2026-12-29), from the Phase 0 rerun with the spin warning
 GAINS = sorted(ROOT.glob("results/*_tune_pid_gains_5slew/pid_gains.npy"))[-1] # --- newest tuned PID gains (folders sort by time stamp)
 ANGLES = list(range(30, 151, 15)) # --- 30, 45, ..., 150 deg
 N_AXES = 100
