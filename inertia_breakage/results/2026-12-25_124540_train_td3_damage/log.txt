@@ -1,7 +1,7 @@
 rolling on cpu
 we have 10 cores available
 env hypers set.
-logdir is  /Users/snagar/work/ananya/pid_vs_rl/inertia_breakage/results/2026-12-25_124540_train_td3_damage/ 
+logdir is  inertia_breakage/results/2026-12-25_124540_train_td3_damage/ 
 memory K = 5, state_dim = 70, seed = 0, episodes = 10000
 starting training loop...
 episode 10 (6 s): mean cum. reward = -151.99012110039843, mean min ang = 60.05676289981669
@@ -1053,4 +1053,4 @@ episode 9970 (9603 s): mean cum. reward = 1030.3501205376501, mean min ang = 49.
 episode 9980 (9608 s): mean cum. reward = 846.1727116634065, mean min ang = 49.912454037731635
 episode 9990 (9615 s): mean cum. reward = 637.4439392213158, mean min ang = 50.03134084281485
 episode 10000 (9616 s): mean cum. reward = 188.7017120318312, mean min ang = 50.22173983328206
-saved /Users/snagar/work/ananya/pid_vs_rl/inertia_breakage/results/2026-12-25_124540_train_td3_damage; 10000 episodes in 9616 s
+saved inertia_breakage/results/2026-12-25_124540_train_td3_damage; 10000 episodes in 9616 s
