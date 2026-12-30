@@ -1,0 +1,12 @@
+PID gains from /Users/ananya/polygence/simulation/inertia_breakage/models/pid_gains_robust.npy
+satellite 3 (outer_panel_lost); memory K = 5
+ 30 deg done (115 s)
+ 45 deg done (210 s)
+ 60 deg done (297 s)
+ 75 deg done (376 s)
+ 90 deg done (468 s)
+105 deg done (549 s)
+120 deg done (630 s)
+135 deg done (699 s)
+150 deg done (763 s)
+saved /Users/ananya/polygence/simulation/inertia_breakage/results/2026-12-29_210829_compare_phase2_case3_outer_panel_lost; 1800 episodes in 763 s
