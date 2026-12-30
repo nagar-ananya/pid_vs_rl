@@ -1,0 +1,11 @@
+rolling on cpu
+we have 8 cores available
+env hypers set.
+logdir is  /Users/ananya/polygence/simulation/inertia_breakage/results/2026-12-29_204636_train_td3_phase1_case1_tip_corner_clipped/ 
+case 1 (tip_corner_clipped), starting from /Users/ananya/polygence/simulation/rl/trained_models/td3_10000ep_spinfix_buf5e5, seed = 0, at most 2000 episodes, warm-up 50 episodes
+starting training loop...
+episode 0 (0 s): mean cum. reward = 2916.696320258966, mean min ang = 0.1882400799217, within 0.25 deg = 50/50, spin-outs = 0/50
+  already passes the bar: nothing to retrain
+recovered model on val_starts[50:100]: within 0.25 deg = 47/50, spin-outs = 2/50 -> FAIL
+case 1 (tip_corner_clipped): back on target after 0 episodes
+saved /Users/ananya/polygence/simulation/inertia_breakage/results/2026-12-29_204636_train_td3_phase1_case1_tip_corner_clipped; 34 s

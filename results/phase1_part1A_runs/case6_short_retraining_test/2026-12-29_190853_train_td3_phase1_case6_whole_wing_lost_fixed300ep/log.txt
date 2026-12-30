@@ -1,0 +1,20 @@
+rolling on cpu
+we have 8 cores available
+env hypers set.
+logdir is  /Users/ananya/polygence/simulation/results/phase1_part1A_runs/case6_short_retraining_test/2026-12-29_190853_train_td3_phase1_case6_whole_wing_lost_fixed300ep/ 
+case 6 (whole_wing_lost), starting from /Users/ananya/polygence/simulation/rl/trained_models/td3_10000ep_spinfix_buf5e5, seed = 0, at most 300 episodes, warm-up 50 episodes
+starting training loop...
+episode 0 (0 s): mean cum. reward = 2989.407355108482, mean min ang = 0.1840360418727533, within 0.25 deg = 50/50, spin-outs = 0/50
+  already passes the bar (SCRATCH TEST: training anyway, fixed budget)
+episode 50 (29 s): mean cum. reward = 2989.407355108482, mean min ang = 0.1840360418727533, within 0.25 deg = 50/50, spin-outs = 0/50
+  passes the bar at episode 50 (SCRATCH TEST: not stopping)
+episode 100 (103 s): mean cum. reward = 3037.9568601830933, mean min ang = 5.844787186053537, within 0.25 deg = 48/50, spin-outs = 2/50
+  saved new best at episode 100
+episode 150 (174 s): mean cum. reward = 2867.742824787348, mean min ang = 4.402778955013047, within 0.25 deg = 48/50, spin-outs = 2/50
+episode 200 (248 s): mean cum. reward = 2599.012162051248, mean min ang = 2.4833632539946837, within 0.25 deg = 49/50, spin-outs = 1/50
+  passes the bar at episode 200 (SCRATCH TEST: not stopping)
+episode 250 (323 s): mean cum. reward = 2068.316625306508, mean min ang = 1.0925845880018885, within 0.25 deg = 39/50, spin-outs = 0/50
+episode 300 (407 s): mean cum. reward = 186.79060704355362, mean min ang = 6.377593895135899, within 0.25 deg = 0/50, spin-outs = 1/50
+final model on val_starts[50:100]: within 0.25 deg = 0/50, spin-outs = 2/50 -> FAIL
+case 6 (whole_wing_lost): not recovered within 300 episodes
+saved /Users/ananya/polygence/simulation/results/phase1_part1A_runs/case6_short_retraining_test/2026-12-29_190853_train_td3_phase1_case6_whole_wing_lost_fixed300ep; 407 s

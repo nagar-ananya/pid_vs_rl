@@ -1,0 +1,14 @@
+PID gains from /Users/ananya/polygence/simulation/results/2026-12-25_125344_tune_pid_gains_5slew/pid_gains.npy
+wheel test: each axis (x, y, z) turns [1.889 1.03  2.044] times as easily; PID gains divided by that
+TD3 actor from /Users/ananya/polygence/simulation/inertia_breakage/results/2026-12-29_205750_train_td3_phase1b_case6_whole_wing_lost/recovered_actor.dat (after)
+satellite 6 (whole_wing_lost); memory K = 0
+ 30 deg done (62 s)
+ 45 deg done (121 s)
+ 60 deg done (180 s)
+ 75 deg done (246 s)
+ 90 deg done (316 s)
+105 deg done (378 s)
+120 deg done (438 s)
+135 deg done (502 s)
+150 deg done (556 s)
+saved /Users/ananya/polygence/simulation/inertia_breakage/results/2026-12-29_205843_compare_phase1b_case6_whole_wing_lost_after; 1800 episodes in 556 s

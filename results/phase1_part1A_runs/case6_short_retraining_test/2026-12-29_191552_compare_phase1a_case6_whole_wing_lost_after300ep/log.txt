@@ -1,0 +1,13 @@
+PID gains from /Users/ananya/polygence/simulation/results/2026-12-25_125344_tune_pid_gains_5slew/pid_gains.npy
+TD3 actor from /Users/ananya/polygence/simulation/results/phase1_part1A_runs/case6_short_retraining_test/2026-12-29_190853_train_td3_phase1_case6_whole_wing_lost_fixed300ep/final_actor.dat (after300ep)
+satellite 6 (whole_wing_lost); memory K = 0
+ 30 deg done (39 s)
+ 45 deg done (71 s)
+ 60 deg done (101 s)
+ 75 deg done (131 s)
+ 90 deg done (162 s)
+105 deg done (192 s)
+120 deg done (220 s)
+135 deg done (249 s)
+150 deg done (277 s)
+saved /Users/ananya/polygence/simulation/inertia_breakage/results/2026-12-29_191552_compare_phase1a_case6_whole_wing_lost_after300ep; 1800 episodes in 277 s

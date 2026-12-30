@@ -1,0 +1,15 @@
+{
+ "case": 6,
+ "key": "whole_wing_lost",
+ "start_model": "/Users/ananya/polygence/simulation/rl/trained_models/td3_10000ep_spinfix_buf5e5",
+ "max_episodes": 300,
+ "warmup_episodes": 50,
+ "recovered": false,
+ "episodes_to_recover": null,
+ "simulated_training_hours": 3.5455729166666665,
+ "computer_minutes": 6.775604383150736,
+ "model_used": "final_actor.dat",
+ "confirm_within_025": 0,
+ "confirm_spin_outs": 2,
+ "confirm_pass": false
+}
