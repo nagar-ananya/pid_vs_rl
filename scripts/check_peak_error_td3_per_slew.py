@@ -30,7 +30,7 @@ from rl.td3 import TD3, device
 
 # --- where things are
 ROOT = Path(__file__).resolve().parents[1] # --- the simulation/ folder (this file is in simulation/scripts/)
-MODEL = ROOT / "rl/trained_models/td3_10000ep/20200515_run3_cont.dat" # --- the trained TD3 actor (final model)
+MODEL = ROOT / "rl/trained_models/td3_10000ep_spinfix_buf5e5/best_actor.dat" # --- the Phase 0 TD3 actor (the buf5e5 run's best validation model; until 2026-12-29 this was the pre-fix model)
 DATA = sorted(ROOT.glob("results/*_compare_pid_td3_by_angle/compare_by_angle.npz"))[-1] # --- newest by-angle run
 
 # --- this run's own results folder, time-stamped

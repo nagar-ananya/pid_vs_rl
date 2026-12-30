@@ -32,7 +32,7 @@ ctrl = sys.argv[1] # --- "PID" or "TD3"
 
 # --- where things are
 ROOT = Path(__file__).resolve().parents[1] # --- the simulation/ folder (this file is in simulation/scripts/)
-MODEL = ROOT / "rl/trained_models/td3_10000ep/20200515_run3_cont.dat" # --- the trained TD3 actor (final model)
+MODEL = ROOT / "rl/trained_models/td3_10000ep_spinfix_buf5e5/best_actor.dat" # --- the Phase 0 TD3 actor (the buf5e5 run's best validation model; until 2026-12-29 this was the pre-fix model)
 GAINS = sorted(ROOT.glob("results/*_tune_pid_gains_5slew/pid_gains.npy"))[-1] # --- newest tuned PID gains
 DATA = sorted(ROOT.glob("results/*_compare_pid_td3_by_angle/compare_by_angle.npz"))[-1] # --- newest by-angle run
 

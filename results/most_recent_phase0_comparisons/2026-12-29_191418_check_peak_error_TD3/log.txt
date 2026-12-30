@@ -1,0 +1,1 @@
+TD3: largest (peak error - starting error) over 900 slews = 44.9735 deg

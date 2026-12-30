@@ -1,0 +1,11 @@
+PID gains from 2026-12-25_125344_tune_pid_gains_5slew
+ 30 deg done (38 s)
+ 45 deg done (73 s)
+ 60 deg done (105 s)
+ 75 deg done (140 s)
+ 90 deg done (174 s)
+105 deg done (210 s)
+120 deg done (245 s)
+135 deg done (280 s)
+150 deg done (313 s)
+saved /Users/ananya/polygence/simulation/results/2026-12-29_182842_compare_pid_td3_by_angle; 1800 episodes in 313 s

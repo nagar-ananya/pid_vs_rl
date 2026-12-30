@@ -1,0 +1,10 @@
+axes and spin-outs from 2026-12-29_182842_compare_pid_td3_by_angle
+spun-out slews: excess [0.0, 0.0, 1.78, 9.09, 0.0, 35.9, 0.0, 0.0, 29.64, 0.98, 0.0, 0.0, 0.0, 28.23, 4.9, 10.62, 24.39, 0.0, 29.8, 29.37, 0.0]
+non-spun slews with peak > start by more than 0.0001 deg: 93/879 ; per angle [17, 16, 12, 5, 6, 9, 11, 10, 7]
+non-spun slews with peak > start by more than 0.25 deg: 61/879 ; per angle [10, 11, 4, 3, 4, 7, 7, 8, 7]
+non-spun slews with peak > start by more than 1 deg: 42/879 ; per angle [7, 7, 1, 2, 3, 6, 5, 6, 5]
+non-spun slews with peak > start by more than 5 deg: 17/879 ; per angle [0, 0, 0, 0, 2, 3, 2, 5, 5]
+non-spun, among those: excess median 0.52 max 44.97 deg; time of peak median 1.14 s
+peak-error medians per angle (non-spun): [30.0, 45.0, 60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0]
+|y| of axes with excess > 1 deg: [0.03, 0.06, 0.08, 0.12, 0.2, 0.21, 0.22, 0.28, 0.33, 0.36, 0.38, 0.42, 0.44, 0.57, 0.66, 0.73, 0.75]
+saved /Users/ananya/polygence/simulation/results/most_recent_phase0_comparisons/2026-12-29_191805_check_peak_error_td3_per_slew
